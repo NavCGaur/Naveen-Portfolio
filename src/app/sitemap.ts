@@ -94,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: "https://naveengaur.com/wordpress-developer/texas",
+      lastModified: latestSiteDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: "https://naveengaur.com/llms-txt",
       lastModified: latestSiteDate,
       changeFrequency: "weekly",
