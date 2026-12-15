@@ -106,6 +106,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://naveengaur.com/wordpress-developer/rishikesh",
+      lastModified: latestSiteDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: "https://naveengaur.com/llms-txt",
       lastModified: latestSiteDate,
       changeFrequency: "weekly",
