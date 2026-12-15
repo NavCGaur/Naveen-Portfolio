@@ -18,20 +18,20 @@ export default function Hero() {
               WordPress &amp; Full-Stack Developer
             </div>
 
-            {/* Headline - "work for you," alone on second line */}
+            {/* Headline */}
             <h1 className="font-serif text-[clamp(56px,8.5vw,74px)] leading-[1.2] sm:leading-[1.06] tracking-[-0.03em] text-ink my-auto sm:my-0 sm:mb-6 animate-fade-up animate-delay-100 py-3 sm:py-0">
-              Your website should
+              Your Website.
               <br />
-              <em className="italic text-gold-dark">work for you,</em>
-              <br />
-              not worry you.
+              Built for{" "}
+              <em className="italic text-gold-dark">Business Growth.</em>
             </h1>
 
             {/* Sub */}
-            <p className="text-[16px] sm:text-[17px] text-ink-muted max-w-[490px] leading-[1.8] sm:leading-[1.7] mb-0 sm:mb-10 font-normal animate-fade-up animate-delay-200">
-              I build, fix, and maintain WordPress sites for small businesses and
-              founders who are tired of slow pages, surprise downtime, and
-              developers who disappear.
+            <p className="text-[16px] sm:text-[17px] text-ink-muted max-w-[540px] leading-[1.8] sm:leading-[1.7] mb-0 sm:mb-10 font-normal animate-fade-up animate-delay-200">
+              I build, improve and manage websites that help businesses attract
+              customers, build trust and grow. From custom design, development
+              and performance optimization to SEO, AI search visibility and
+              ongoing support, you work directly with me.
             </p>
 
             {/* CTAs */}
