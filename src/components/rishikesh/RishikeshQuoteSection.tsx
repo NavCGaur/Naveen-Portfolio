@@ -6,12 +6,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import * as ga from "@/lib/ga";
+import { REFERRAL_OPTIONS, getAttributionSummary } from "@/lib/attribution";
 
 const rishikeshQuoteSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   website: z.string().optional(),
   service: z.string().min(1, "Please select a service"),
+  referralSource: z.string().optional(),
   message: z.string().min(10, "Please describe your project or issue (at least 10 characters)"),
 });
 
@@ -52,6 +54,8 @@ export default function RishikeshQuoteSection() {
         email: data.email,
         website: data.website || undefined,
         budget: `Rishikesh/Remote Inquiry: ${data.service}`,
+        referralSource: data.referralSource || undefined,
+        attribution: getAttributionSummary(),
         message: `Source Page: Rishikesh (Remote Worldwide)\nService Needed: ${data.service}\nWebsite: ${data.website || "Not provided"}\n\nProject Details:\n${data.message}`,
         type: "rishikesh_inquiry",
       };
@@ -237,6 +241,24 @@ export default function RishikeshQuoteSection() {
                 </div>
 
                 <div>
+                  <label htmlFor="rk-referral" className="block text-[13px] font-medium text-white/90 mb-2 uppercase tracking-wide">
+                    How Did You Hear About Me? <span className="text-white/40 normal-case font-normal">(Optional)</span>
+                  </label>
+                  <select
+                    id="rk-referral"
+                    {...register("referralSource")}
+                    className="w-full bg-[#222222] border border-white/[0.18] hover:border-white/30 rounded-lg px-4 py-3 text-[15px] text-white focus:outline-none focus:border-[#C4A35A] focus:ring-2 focus:ring-[#C4A35A]/20 transition-all duration-200"
+                  >
+                    <option value="">Select an option (optional)</option>
+                    {REFERRAL_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
                   <label htmlFor="rk-message" className="block text-[13px] font-medium text-white/90 mb-2 uppercase tracking-wide">
                     Project Details &amp; Goals <span className="text-[#C4A35A]">*</span>
                   </label>
@@ -330,3 +352,4 @@ export default function RishikeshQuoteSection() {
     </section>
   );
 }
+

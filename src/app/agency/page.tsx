@@ -7,16 +7,82 @@ import AgencyInquirySection from "@/components/agency/AgencyInquirySection";
 export const metadata: Metadata = {
   title: "White-Label WordPress Developer for Agencies | Naveen Gaur",
   description:
-    "Reliable, white-label WordPress development for design and marketing agencies. Strict NDAs, predictable SLAs, and invisible integration into your workflow.",
+    "Reliable, white-label WordPress development and overflow engineering for design and performance agencies. Strict NDAs, tracking-safe Core Web Vitals optimization, and predictable SLAs.",
   alternates: {
     canonical: "https://naveengaur.com/agency",
   },
+  openGraph: {
+    title: "White-Label WordPress Developer for Agencies | Naveen Gaur",
+    description:
+      "Silent, NDA-compliant WordPress engineering partner for agencies: Figma-to-WordPress, WooCommerce, emergency overflow, and paid-campaign speed optimization without breaking tracking.",
+    url: "https://naveengaur.com/agency",
+    siteName: "Naveen Gaur",
+    type: "website",
+  },
 };
 
+const agencyFaqs = [
+  {
+    q: "Can we partner on emergency overflow without a fixed monthly volume?",
+    a: "Yes. Alongside ongoing monthly retainers, I support agencies on an on-demand overflow basis for urgent speed rescues, complex builds, and campaign landing pages—with clear per-project scopes and zero forced minimums.",
+  },
+  {
+    q: "How do you optimize mobile speed on paid landing pages without breaking GTM, GA4, or Meta Pixel tracking?",
+    a: "I fix the rendering stack first (LCP hero preload, Critical CSS, asset dequeuing, font subsetting) rather than blindly delaying all JavaScript. Any deferred scripts explicitly exclude gtag.js, gtm.js, fbevents.js, dataLayer, and form listeners, followed by Tag Assistant and Network-tab verification.",
+  },
+  {
+    q: "How does white-label NDA & workflow integration work?",
+    a: "I sign strict NDAs before day one, stay 100% invisible to your end clients, and integrate directly into your Slack, Asana, ClickUp, Jira, or Git workflow.",
+  },
+  {
+    q: "What are your turnaround times and timezone overlap?",
+    a: "I guarantee a 12–24 hour response SLA and maintain daily overlap windows (9:00 AM–1:00 PM IST and 7:00–11:00 PM IST) covering UK, European, and US East/Central business hours.",
+  },
+];
+
 export default function AgencyPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://naveengaur.com" },
+          { "@type": "ListItem", "position": 2, "name": "Agency Partnerships", "item": "https://naveengaur.com/agency" },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": "https://naveengaur.com/agency#service",
+        "name": "White-Label WordPress Development & Overflow Engineering for Agencies",
+        "provider": {
+          "@type": "Person",
+          "name": "Naveen Gaur",
+          "url": "https://naveengaur.com",
+        },
+        "serviceType": "White-Label WordPress Development, Overflow Engineering, Tracking-Safe Speed Optimization",
+        "areaServed": "Worldwide",
+        "url": "https://naveengaur.com/agency",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://naveengaur.com/agency#faq",
+        "mainEntity": agencyFaqs.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
       <Nav />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <main className="min-h-screen bg-[#0D0D0D]">
         {/* Hero Section */}
         <section className="pt-[160px] pb-24 px-6 md:px-10 border-b border-white/[0.06]">
@@ -136,7 +202,7 @@ export default function AgencyPage() {
               </div>
 
               <div className="bg-[#0D0D0D] border border-white/[0.06] p-8 rounded-xl">
-                <h3 className="text-white text-[18px] font-medium mb-4">Performance & Security</h3>
+                <h3 className="text-white text-[18px] font-medium mb-4">Performance &amp; Security</h3>
                 <ul className="space-y-3">
                   <li className="text-[14px] text-white/50 flex items-start gap-2">
                     <span className="text-[#C4A35A] mt-0.5">▹</span> Core Web Vitals optimization
@@ -145,10 +211,54 @@ export default function AgencyPage() {
                     <span className="text-[#C4A35A] mt-0.5">▹</span> High-traffic database tuning
                   </li>
                   <li className="text-[14px] text-white/50 flex items-start gap-2">
-                    <span className="text-[#C4A35A] mt-0.5">▹</span> Ongoing maintenance retainers
+                    <span className="text-[#C4A35A] mt-0.5">▹</span> Tracking-safe paid landing page speed
                   </li>
                 </ul>
               </div>
+            </div>
+
+            {/* Technical Deep-Dive Highlight for Performance & Paid-Media Agencies */}
+            <div className="mt-10 bg-[#0D0D0D] border border-[#C4A35A]/30 rounded-xl p-7 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <span className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#C4A35A] mb-2">
+                  For Performance &amp; Paid-Media Agencies
+                </span>
+                <h3 className="font-serif text-[22px] text-white mb-2">
+                  Fixing Slow Mobile Load Times Without Breaking Conversion Tracking
+                </h3>
+                <p className="text-[14.5px] text-white/65 max-w-[680px] leading-[1.6]">
+                  Read my step-by-step engineering playbook on diagnosing slow WordPress mobile landing pages while keeping GTM, GA4, Meta Pixel, and <code className="text-[#C4A35A]">dataLayer</code> conversion events 100% intact.
+                </p>
+              </div>
+              <Link
+                href="/blog/wordpress-mobile-speed-without-breaking-tracking"
+                className="shrink-0 inline-flex items-center gap-2 border border-[#C4A35A] text-[#C4A35A] px-6 py-3 rounded-sm text-[14px] font-medium hover:bg-[#C4A35A] hover:text-[#0D0D0D] transition-colors"
+              >
+                Read Engineering Playbook ↗
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Agency FAQ Section */}
+        <section className="py-20 px-6 md:px-10 border-b border-white/[0.06]">
+          <div className="max-w-[850px] mx-auto">
+            <div className="text-center mb-12">
+              <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#C4A35A] block mb-2">
+                Agency FAQ
+              </span>
+              <h2 className="font-serif text-[clamp(26px,3.8vw,38px)] text-white">
+                Common Questions from Agency Founders
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              {agencyFaqs.map((faq) => (
+                <div key={faq.q} className="border-b border-white/[0.08] pb-6">
+                  <h3 className="text-[18px] text-[#C4A35A] font-serif mb-2">{faq.q}</h3>
+                  <p className="text-[15px] text-white/65 leading-[1.65]">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

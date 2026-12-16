@@ -6,11 +6,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import * as ga from "@/lib/ga";
+import { REFERRAL_OPTIONS, getAttributionSummary } from "@/lib/attribution";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   website: z.string().optional(),
+  referralSource: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
@@ -46,7 +48,10 @@ export default function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          attribution: getAttributionSummary(),
+        }),
       });
 
       if (!response.ok) throw new Error("Failed to send message");
@@ -195,6 +200,24 @@ export default function Contact() {
                     className="w-full bg-[#222222] border border-white/[0.18] hover:border-white/30 rounded-lg px-4 py-3 text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200"
                     placeholder="https://yoursite.com"
                   />
+                </div>
+
+                <div>
+                  <label htmlFor="referralSource" className="block text-[13.5px] font-medium text-white/90 mb-2 uppercase tracking-wide">
+                    How Did You Find Me? <span className="text-white/40 normal-case font-normal">(Optional)</span>
+                  </label>
+                  <select
+                    id="referralSource"
+                    {...register("referralSource")}
+                    className="w-full bg-[#222222] border border-white/[0.18] hover:border-white/30 rounded-lg px-4 py-3 text-[15px] text-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200"
+                  >
+                    <option value="">Select an option (optional)</option>
+                    {REFERRAL_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

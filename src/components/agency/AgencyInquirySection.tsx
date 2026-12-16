@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import * as ga from "@/lib/ga";
+import { REFERRAL_OPTIONS, getAttributionSummary } from "@/lib/attribution";
 
 const agencySchema = z.object({
   agency: z.string().min(2, "Agency name must be at least 2 characters"),
@@ -13,6 +14,7 @@ const agencySchema = z.object({
   email: z.string().email("Please enter a valid work email"),
   website: z.string().optional(),
   volume: z.string().min(1, "Please select an estimated project volume"),
+  referralSource: z.string().optional(),
   message: z.string().min(10, "Please describe your bottleneck or needs (at least 10 characters)"),
 });
 
@@ -54,6 +56,8 @@ export default function AgencyInquirySection() {
         email: data.email,
         website: data.website || undefined,
         budget: `Agency Retainer: ${data.volume}`,
+        referralSource: data.referralSource || undefined,
+        attribution: getAttributionSummary(),
         message: `Agency: ${data.agency}\nContact: ${data.name}\nEstimated Monthly Volume: ${data.volume}\nWebsite: ${data.website || "Not provided"}\n\nTechnical Bottleneck & Requirements:\n${data.message}`,
         type: "agency_inquiry",
       };
@@ -261,6 +265,24 @@ export default function AgencyInquirySection() {
                   {errors.volume && (
                     <p className="text-[#ff6b6b] text-[12.5px] mt-1.5 font-medium">{errors.volume.message}</p>
                   )}
+                </div>
+
+                <div>
+                  <label htmlFor="referralSource" className="block text-[13px] font-medium text-white/90 mb-2 uppercase tracking-wide">
+                    How Did You Hear About Me? <span className="text-white/40 normal-case font-normal">(Optional)</span>
+                  </label>
+                  <select
+                    id="referralSource"
+                    {...register("referralSource")}
+                    className="w-full bg-[#222222] border border-white/[0.18] hover:border-white/30 rounded-lg px-4 py-3 text-[15px] text-white focus:outline-none focus:border-[#C4A35A] focus:ring-2 focus:ring-[#C4A35A]/20 transition-all duration-200"
+                  >
+                    <option value="">Select an option (optional)</option>
+                    {REFERRAL_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

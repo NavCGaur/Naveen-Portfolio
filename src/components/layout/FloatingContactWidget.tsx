@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { getCalApi } from "@calcom/embed-react";
+import { captureFirstTouchAttribution } from "@/lib/attribution";
 // import AISalesChat from "@/components/chat/AISalesChat"; // Temporarily disabled
 
 export default function FloatingContactWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    captureFirstTouchAttribution();
     (async () => {
       const cal = await getCalApi();
       cal("ui", {

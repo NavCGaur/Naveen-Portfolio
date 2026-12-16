@@ -14,6 +14,16 @@ const contactSchema = z.object({
   website: z.string().optional(),
   budget: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  referralSource: z.string().optional(),
+  attribution: z
+    .object({
+      referrer: z.string().optional(),
+      landingPage: z.string().optional(),
+      utmSource: z.string().optional(),
+      utmMedium: z.string().optional(),
+      utmCampaign: z.string().optional(),
+    })
+    .optional(),
 });
 
 async function generatePersonalizedAcknowledgement(name: string, message: string, website?: string): Promise<string> {
@@ -142,7 +152,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, email, website, budget, message } = parsed.data;
+    const { name, email, website, budget, message, referralSource, attribution } = parsed.data;
+
+    const discoveryParts: string[] = [];
+    if (referralSource) discoveryParts.push(`Self-reported: ${referralSource}`);
+    if (attribution?.landingPage) discoveryParts.push(`Landing: ${attribution.landingPage}`);
+    if (attribution?.referrer) discoveryParts.push(`Referrer: ${attribution.referrer}`);
+    if (attribution?.utmSource) {
+      discoveryParts.push(
+        `UTM: ${attribution.utmSource}${attribution.utmMedium ? ` / ${attribution.utmMedium}` : ""}${attribution.utmCampaign ? ` (${attribution.utmCampaign})` : ""}`
+      );
+    }
+    const discoverySummary = discoveryParts.join(" · ");
+    const fullMessageForStorage = discoverySummary
+      ? `${message}\n\n[Discovery / Attribution]: ${discoverySummary}`
+      : message;
 
     // 1. Compute lead score
     const isAgency = Boolean(data.company || /agency|partner|white-label/i.test(message));
@@ -161,7 +185,7 @@ export async function POST(request: NextRequest) {
         email,
         website,
         budget,
-        message,
+        message: fullMessageForStorage,
         source: isFormUrlEncoded ? "contact_form" : "agency_form",
         leadType: isAgency ? "agency" : "direct",
         leadScore: scoreResult,
@@ -204,6 +228,14 @@ export async function POST(request: NextRequest) {
                 ? `<tr>
               <td style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; color: #4A4A4A; font-size: 14px;">Budget / Detail</td>
               <td style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; color: #0D0D0D; font-size: 14px;">${budget}</td>
+            </tr>`
+                : ""
+            }
+            ${
+              discoverySummary
+                ? `<tr>
+              <td style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; color: #4A4A4A; font-size: 14px;">Discovery / Source</td>
+              <td style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; color: #0D0D0D; font-size: 14px;">${discoverySummary}</td>
             </tr>`
                 : ""
             }
