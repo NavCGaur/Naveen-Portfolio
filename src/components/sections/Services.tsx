@@ -277,6 +277,33 @@ export default function Services() {
               </ul>
             </motion.div>
           </div>
+
+          {/* White-Label Agency & Overflow Partner Banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.22 }}
+            className="mt-8 rounded-lg border border-black/[0.09] bg-white p-7 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs hover:border-gold/50 transition-colors"
+          >
+            <div>
+              <span className="block text-[11px] font-semibold tracking-[0.12em] uppercase text-gold-dark mb-1.5">
+                For Design &amp; Performance Agencies
+              </span>
+              <h3 className="font-serif font-bold text-[22px] text-ink mb-1.5">
+                White-Label WordPress &amp; Overflow Engineering Partner
+              </h3>
+              <p className="text-[15px] text-ink-muted max-w-[680px] leading-[1.6]">
+                Strict NDAs, direct Slack/ClickUp integration, and on-demand overflow for custom builds, emergency fixes, and tracking-safe Core Web Vitals optimization.
+              </p>
+            </div>
+            <a
+              href="/agency"
+              className="shrink-0 inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-md text-[14px] font-medium hover:bg-gold hover:text-ink transition-colors duration-200"
+            >
+              Explore Agency Partnerships →
+            </a>
+          </motion.div>
         </div>
 
       </div>
